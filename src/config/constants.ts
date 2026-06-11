@@ -1,5 +1,5 @@
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8091'
 export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''
-export const APP_NAME = import.meta.env.VITE_APP_NAME ?? 'Agenda SaaS'
-export const TOKEN_KEY = 'agenda_token'
-export const LANGUAGE_KEY = 'agenda_lang'
+export const APP_NAME = import.meta.env.VITE_APP_NAME ?? 'Gi-Tex Salud'
+export const TOKEN_KEY = 'gitex_salud_token'
+export const LANGUAGE_KEY = 'gitex_salud_lang'

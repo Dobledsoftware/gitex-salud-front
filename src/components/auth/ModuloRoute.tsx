@@ -5,7 +5,6 @@ import { useUiStore } from '@/store/uiStore'
 import { institucionService } from '@/services/institucion.service'
 import type { Institucion } from '@/types/entities.types'
 
-type Modulo = 'modulo_agendas' | 'modulo_caja' | 'modulo_reparto' | 'modulo_dashboard'
 
 interface Props {
   modulo: Modulo

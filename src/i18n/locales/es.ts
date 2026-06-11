@@ -14,7 +14,6 @@ export const es = {
     caja: 'Caja',
     cajaPlatforma: 'Caja Plataforma',
     menus: 'Menús',
-    pedidosReparto: 'Pedidos',
   },
 
   common: {
@@ -533,7 +532,6 @@ export const es = {
       'pago-cleanup': 'Limpieza de pagos expirados',
       facturacion: 'Facturación periódica',
       'turno-ausente': 'Marcado automático de ausentes',
-      'reparto-horario': 'Horario automático de reparto',
     },
     tasks: {
       task: 'Tarea',
@@ -736,8 +734,6 @@ export const es = {
       agendasDesc: 'Permite crear y gestionar agendas de turnos',
       caja: 'Caja',
       cajaDesc: 'Control de ingresos y egresos de la institución',
-      reparto: 'Reparto',
-      repartoDesc: 'Gestión de menú y pedidos para delivery',
       enabled: 'Habilitado',
       disabled: 'Deshabilitado',
       cierreAutoTitle: 'Cierre automático de caja',
@@ -1214,7 +1210,6 @@ export const es = {
     sinStock: 'Sin stock',
     agregar: 'Agregar',
     noDisponible: 'Menú no disponible',
-    noDisponibleDesc: 'Esta institución no tiene el módulo de reparto habilitado.',
     geoError: 'Tu navegador no soporta geolocalización',
     geoExito: 'Ubicación obtenida',
     geoFail: 'No se pudo obtener la ubicación',
@@ -1253,11 +1248,9 @@ export const es = {
     },
   },
 
-  reparto: {
     title: 'Menú',
     newItem: 'Nuevo ítem',
     noInstitution: 'Seleccioná una institución desde el menú lateral.',
-    moduleDisabled: 'Módulo Reparto deshabilitado',
     moduleDisabledHint: 'Habilitalo desde Instituciones → Módulos y Pagos.',
     noItems: 'No hay ítems en el menú.',
     viewGrid: 'Vista grilla',

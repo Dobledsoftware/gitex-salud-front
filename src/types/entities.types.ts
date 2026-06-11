@@ -52,7 +52,6 @@ export interface Institucion {
   permite_registro_rapido?: boolean
   modulo_agendas?: boolean
   modulo_caja?: boolean
-  modulo_reparto?: boolean
   modulo_dashboard?: boolean
   modulo_ofertas?: boolean
   isDisabled?: boolean
@@ -141,7 +140,6 @@ export type DiaSemana =
   | 'SABADO'
   | 'DOMINGO'
 
-export interface RepartoConfig {
   abierto: boolean
   usar_horario: boolean
   hora_apertura?: string

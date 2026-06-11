@@ -74,7 +74,6 @@ export default function SistemaPage() {
     'pago-cleanup': t('sistema.schedulers.pago-cleanup'),
     facturacion: t('sistema.schedulers.facturacion'),
     'turno-ausente': t('sistema.schedulers.turno-ausente'),
-    'reparto-horario': t('sistema.schedulers.reparto-horario'),
   }
 
   const SECTION_INFO = {

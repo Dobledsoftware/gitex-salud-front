@@ -73,7 +73,6 @@ export default function MisTurnosPage() {
   const accentColor = institucion?.color_tema ?? '#2563eb'
 
   useEffect(() => {
-    if (institucion && institucion.modulo_reparto && !institucion.modulo_agendas) {
       navigate(`/i/${dns}/menu`, { replace: true })
     }
   }, [institucion, dns, navigate])
@@ -266,7 +265,6 @@ export default function MisTurnosPage() {
         )}
       </main>
 
-      <BottomNav dns={dns!} accentColor={accentColor} moduloReparto={institucion?.modulo_reparto} />
 
       {/* Sheet: reprogramar turno */}
       {reprogramarTarget && (

@@ -16,7 +16,6 @@ export const en: Dict = {
     caja: 'Cash Register',
     cajaPlatforma: 'Platform Cash',
     menus: 'Menu',
-    pedidosReparto: 'Orders',
   },
 
   common: {
@@ -533,7 +532,6 @@ export const en: Dict = {
       'pago-cleanup': 'Expired payments cleanup',
       facturacion: 'Periodic billing',
       'turno-ausente': 'Automatic absent marking',
-      'reparto-horario': 'Delivery schedule automation',
     },
     tasks: {
       task: 'Task',
@@ -736,8 +734,6 @@ export const en: Dict = {
       agendasDesc: 'Allows creating and managing appointment agendas',
       caja: 'Cash Register',
       cajaDesc: 'Income and expense tracking for the institution',
-      reparto: 'Delivery',
-      repartoDesc: 'Menu and order management for delivery',
       enabled: 'Enabled',
       disabled: 'Disabled',
       cierreAutoTitle: 'Automatic cash close',
@@ -1443,7 +1439,6 @@ export const en: Dict = {
     },
   },
 
-  reparto: {
     title: 'Menu',
     newItem: 'New item',
     noInstitution: 'Select an institution from the sidebar.',

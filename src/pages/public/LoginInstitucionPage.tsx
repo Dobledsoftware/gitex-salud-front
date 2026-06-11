@@ -57,7 +57,6 @@ export default function LoginInstitucionPage() {
       navigate('/dashboard')
       return
     }
-    const defaultPath = institucion.modulo_reparto
       ? `/i/${dns}/menu`
       : `/i/${dns}/mis-turnos`
     navigate(defaultPath)

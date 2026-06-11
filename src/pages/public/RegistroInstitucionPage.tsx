@@ -69,7 +69,6 @@ export default function RegistroInstitucionPage() {
       setRequiresOnboarding(requiresOnboarding)
       setActiveInstitucion(institucion.id_institucion)
       toast.success(t('publico.registro.exito'))
-      const defaultPath = institucion.modulo_reparto
         ? `/i/${dns}/menu`
         : `/i/${dns}/mis-turnos`
       navigate(defaultPath)

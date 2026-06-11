@@ -16,8 +16,6 @@ import {
   Check,
   Wallet,
   BarChart3,
-  UtensilsCrossed,
-  ShoppingBag,
 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '@/hooks/useAuth'
@@ -33,7 +31,7 @@ interface NavItem {
   href: string
   icon: ComponentType<{ className?: string }>
   roles?: string[]
-  modulo?: 'agendas' | 'caja' | 'reparto' | 'dashboard'
+  modulo?: 'agendas' | 'caja' | 'dashboard'
 }
 
 const navItems: NavItem[] = [
@@ -45,8 +43,6 @@ const navItems: NavItem[] = [
   { labelKey: 'nav.auditoria',       href: '/admin/auditoria',        icon: ClipboardList,  roles: ['SUPER_ADMIN'] },
   { labelKey: 'nav.caja',            href: '/caja',                   icon: Wallet,         roles: ['SUPER_ADMIN', 'OWNER_INSTITUCION'], modulo: 'caja' },
   { labelKey: 'nav.cajaPlatforma',   href: '/admin/plataforma/caja',  icon: BarChart3,      roles: ['SUPER_ADMIN'] },
-  { labelKey: 'nav.menus',           href: '/reparto/menus',          icon: UtensilsCrossed, roles: ['SUPER_ADMIN', 'OWNER_INSTITUCION'], modulo: 'reparto' },
-  { labelKey: 'nav.pedidosReparto',  href: '/reparto/pedidos',        icon: ShoppingBag,    roles: ['SUPER_ADMIN', 'OWNER_INSTITUCION'], modulo: 'reparto' },
   { labelKey: 'nav.system',          href: '/sistema',                icon: Settings,       roles: ['SUPER_ADMIN'] },
 ]
 
@@ -87,8 +83,7 @@ export function Sidebar() {
       if (!institucionActiva) return false
       if (item.modulo === 'agendas'   && !institucionActiva.modulo_agendas)   return false
       if (item.modulo === 'caja'      && !institucionActiva.modulo_caja)      return false
-      if (item.modulo === 'reparto'   && !institucionActiva.modulo_reparto)   return false
-      if (item.modulo === 'dashboard' && !institucionActiva.modulo_dashboard) return false
+if (item.modulo === 'dashboard' && !institucionActiva.modulo_dashboard) return false
     }
     return true
   })

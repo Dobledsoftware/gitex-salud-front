@@ -217,7 +217,6 @@ export default function InstitucionesPage() {
   const [pendingToggle, setPendingToggle] = useState<{ id: number; activo: boolean; nombre: string } | null>(null)
   const [confirmToggleOpen, setConfirmToggleOpen] = useState(false)
   const [pendingModulo, setPendingModulo] = useState<{
-    field: 'modulo_agendas' | 'modulo_caja' | 'modulo_reparto' | 'modulo_dashboard' | 'modulo_ofertas'
     newValue: boolean
     label: string
   } | null>(null)
@@ -396,7 +395,6 @@ export default function InstitucionesPage() {
   })
 
   const modulosMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: { modulo_agendas?: boolean; modulo_caja?: boolean; modulo_reparto?: boolean; modulo_dashboard?: boolean; modulo_ofertas?: boolean } }) =>
       institucionService.toggleModulos(id, data),
     onSuccess: (res) => {
       const updated = res.data.data
@@ -405,7 +403,6 @@ export default function InstitucionesPage() {
         ...prev,
         modulo_agendas: updated.modulo_agendas,
         modulo_caja: updated.modulo_caja,
-        modulo_reparto: updated.modulo_reparto,
         modulo_dashboard: updated.modulo_dashboard,
         modulo_ofertas: updated.modulo_ofertas,
       } : null)
@@ -541,7 +538,6 @@ export default function InstitucionesPage() {
   ]
 
   const solicitarToggleModulo = (
-    field: 'modulo_agendas' | 'modulo_caja' | 'modulo_reparto' | 'modulo_dashboard' | 'modulo_ofertas',
     newValue: boolean,
     label: string
   ) => {
@@ -1122,35 +1118,23 @@ export default function InstitucionesPage() {
                 </div>
                 )}
 
-                {/* Módulo Reparto */}
-                {(esSuperAdmin || (editing.modulo_reparto ?? false)) && (
                 <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-4 shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${(editing.modulo_reparto ?? false) ? 'bg-orange-50' : 'bg-gray-100'}`}>
-                      <svg className={`w-5 h-5 ${(editing.modulo_reparto ?? false) ? 'text-orange-500' : 'text-gray-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                       </svg>
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-gray-800">{t('instituciones.modulos.reparto')}</p>
-                      <p className="text-xs text-gray-400">{t('instituciones.modulos.repartoDesc')}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     {esSuperAdmin ? (
                       <>
-                        <span className={`text-xs font-medium ${(editing.modulo_reparto ?? false) ? 'text-orange-500' : 'text-gray-400'}`}>
-                          {(editing.modulo_reparto ?? false) ? t('instituciones.modulos.enabled') : t('instituciones.modulos.disabled')}
                         </span>
                         <ToggleSwitch
-                          checked={editing.modulo_reparto ?? false}
                           disabled={modulosMutation.isPending}
-                          onChange={() => solicitarToggleModulo('modulo_reparto', !(editing.modulo_reparto ?? false), t('instituciones.modulos.reparto'))}
                         />
                       </>
                     ) : (
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${(editing.modulo_reparto ?? false) ? 'bg-orange-100 text-orange-700' : 'bg-gray-100 text-gray-500'}`}>
-                        {(editing.modulo_reparto ?? false) ? t('instituciones.modulos.enabled') : t('instituciones.modulos.disabled')}
                       </span>
                     )}
                   </div>

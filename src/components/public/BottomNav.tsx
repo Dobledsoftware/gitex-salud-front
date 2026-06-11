@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from 'react-router-dom'
 type Props = {
   dns: string
   accentColor: string
-  moduloReparto?: boolean
 }
 
 function NavBtn({ onClick, active, color, icon, label }: {
@@ -26,11 +25,9 @@ function NavBtn({ onClick, active, color, icon, label }: {
   )
 }
 
-export function BottomNav({ dns, accentColor, moduloReparto = false }: Props) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  if (moduloReparto) {
     const isMenu = pathname.includes('/menu')
     const isPedidos = pathname.includes('/mis-pedidos')
     const isDatos = pathname.includes('/mis-datos')

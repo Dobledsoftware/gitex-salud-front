@@ -205,7 +205,6 @@ export default function MisDatosPage() {
         </button>
       </main>
 
-      <BottomNav dns={dns!} accentColor={accentColor} moduloReparto={institucion?.modulo_reparto} />
     </div>
     </PullToRefresh>
   )

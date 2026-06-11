@@ -26,10 +26,6 @@ import UsuariosPage from '@/pages/admin/UsuariosPage'
 import AuditoriaPage from '@/pages/admin/AuditoriaPage'
 import CajaPage from '@/pages/caja/CajaPage'
 import CajaPlatformaPage from '@/pages/admin/CajaPlatformaPage'
-import MenusPage from '@/pages/reparto/MenusPage'
-import PedidosPage from '@/pages/reparto/PedidosPage'
-import MenuPage from '@/pages/public/MenuPage'
-import MisPedidosPage from '@/pages/public/MisPedidosPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import PrivacidadPage from '@/pages/legal/PrivacidadPage'
 
@@ -43,7 +39,6 @@ export default function AppRouter() {
         <Route path="/privacidad" element={<PrivacidadPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/i/:dns" element={<InstitutionPage />} />
-        <Route path="/i/:dns/menu" element={<MenuPage />} />
         <Route path="/i/:dns/login" element={<LoginInstitucionPage />} />
         <Route path="/i/:dns/registro" element={<RegistroInstitucionPage />} />
         <Route path="/i/:dns/recuperar-contrasena" element={<RecuperarContrasenaInstitucionPage />} />
@@ -55,7 +50,6 @@ export default function AppRouter() {
           <Route path="/i/:dns/mis-datos" element={<MisDatosPage />} />
           <Route path="/i/:dns/reservar" element={<ReservarPage />} />
           <Route path="/i/:dns/pago/resultado" element={<PagoResultadoPage />} />
-          <Route path="/i/:dns/mis-pedidos" element={<MisPedidosPage />} />
         </Route>
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
@@ -73,10 +67,6 @@ export default function AppRouter() {
             </Route>
             <Route element={<ModuloRoute modulo="modulo_caja" />}>
               <Route path="/caja" element={<CajaPage />} />
-            </Route>
-            <Route element={<ModuloRoute modulo="modulo_reparto" />}>
-              <Route path="/reparto/menus" element={<MenusPage />} />
-              <Route path="/reparto/pedidos" element={<PedidosPage />} />
             </Route>
             <Route path="/admin/usuarios" element={<UsuariosPage />} />
             <Route path="/admin/instituciones" element={<InstitucionesPage />} />

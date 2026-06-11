@@ -39,7 +39,6 @@ export const institucionService = {
       { params: { page: params.page ?? 0, size: params.size ?? 10, ...params } }
     ),
 
-  toggleModulos: (id: number, data: { modulo_agendas?: boolean; modulo_caja?: boolean; modulo_reparto?: boolean; modulo_dashboard?: boolean; modulo_ofertas?: boolean }) =>
     apiClient.put<ApiResponse<Institucion>>(`/instituciones/${id}/modulos`, data),
 
   agregarResponsable: (institucionId: number, usuarioId: number, password: string | null) =>
