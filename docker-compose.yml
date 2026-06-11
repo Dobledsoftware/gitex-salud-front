@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  agenda-front:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # IMPORTANTE: VITE_API_URL se bake en el JS en tiempo de build.
+        # Si cambiás esta URL hay que reconstruir la imagen: docker-compose build
+        VITE_API_URL: https://agendastest.dobledsoftware.com.ar
+        VITE_GOOGLE_CLIENT_ID: 637474080475-efeec4e6uq923ojse82lnvg5ggcoaedg.apps.googleusercontent.com
+    container_name: agenda-front
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - agenda-net
+      - reverseproxy_proxy-net
+
+networks:
+  agenda-net:
+    driver: bridge
+  reverseproxy_proxy-net:
+    external: true
